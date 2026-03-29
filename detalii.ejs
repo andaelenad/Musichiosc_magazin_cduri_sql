@@ -1,0 +1,24 @@
+<%- include('header') %>
+<div class="container">
+    <div class="detail-wrap">
+        <img src="<%= p.imagine_url %>" style="width: 400px; border-radius: 20px; box-shadow: 0 0 40px rgba(255,0,127,0.2);">
+        <div style="flex: 1;">
+            <h1 style="font-size: 3rem; margin: 0;"><%= p.titlu_produs %></h1>
+            <h2 style="color: var(--pink);"><%= p.nume_scena %></h2>
+            
+            <div class="info-section">
+                <h3>🏢 Casa de Discuri: <%= p.nume_casa %></h3>
+                <p>Sediu: <%= p.oras_sediu %> | Tel: <%= p.tel_casa %></p>
+            </div>
+            <div class="info-section" style="border-color: #00ffcc;">
+                <h3>👤 Responsabil Departament (<%= p.nume_gen %>)</h3>
+                <p><strong><%= p.nume_angajat %> <%= p.prenume_angajat %></strong> (<%= p.functie %>)</p>
+            </div>
+            <h1 style="margin: 30px 0;"><%= p.pret_unitate %> RON</h1>
+            <form action="/add-cart" method="POST">
+                <input type="hidden" name="id" value="<%= p.id_produs_muzical %>">
+                <button class="btn" style="padding: 15px; font-size: 1.2rem;">ADAUGĂ ÎN COȘ 🛒</button>
+            </form>
+        </div>
+    </div>
+</div></body></html>

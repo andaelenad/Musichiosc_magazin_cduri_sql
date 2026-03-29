@@ -1,0 +1,24 @@
+<%- include('header') %>
+<div class="container">
+    <h1>🛒 COȘUL TĂU</h1>
+    <% if(produse.length > 0) { %>
+        <table>
+            <tr><th>Produs</th><th>Preț</th></tr>
+            <% produse.forEach(p => { %>
+                <tr><td><%= p.titlu_produs %></td><td><%= p.pret_unitate %> RON</td></tr>
+            <% }) %>
+            <tr><td style="text-align:right">TOTAL:</td><td style="font-weight:bold; font-size:1.5rem; color:var(--pink)"><%= total %> RON</td></tr>
+        </table>
+        <div style="background:rgba(255,255,255,0.05); padding:20px; margin-top:20px; border-radius:10px;">
+            <h3>Finalizare Comandă</h3>
+            <form action="/comanda" method="POST">
+                <label>Metoda Plata:</label>
+                <select name="metoda_plata"><option value="Ramburs">Ramburs</option><option value="Card">Card</option></select>
+                <% if(user) { %>
+                    <p>Livrare la: <strong><%= user.nume %> (<%= user.adresa_livrare %>)</strong></p>
+                    <button class="btn">TRIMITE COMANDA</button>
+                <% } else { %> <a href="/login" class="btn">Login pentru a comanda</a> <% } %>
+            </form>
+        </div>
+    <% } else { %> <p>Coș gol.</p> <% } %>
+</div></body></html>

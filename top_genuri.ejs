@@ -1,0 +1,40 @@
+<%- include('header') %>
+
+<div class="container" style="margin-top: 50px;">
+    <h1 style="text-align:center; color: var(--pink); margin-bottom: 20px;">🔥 Top Genuri Populare</h1>
+    <p style="text-align:center; color: #aaa; margin-bottom: 40px;">
+        (Afișare rezultate folosind <b>GROUP BY</b> și <b>HAVING total > 2</b>)
+    </p>
+
+    <div class="info-box" style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 10px; max-width: 600px; margin: 0 auto;">
+        
+        <table style="width: 100%; color: white; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--pink);">
+                    <th style="text-align: left; padding: 15px; font-size: 1.1rem;">Gen Muzical</th>
+                    <th style="text-align: right; padding: 15px; font-size: 1.1rem;">Nr. Produse</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% genuri.forEach(g => { %>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 15px; font-weight: bold;">
+                            🎵 <%= g.nume_gen %>
+                        </td>
+                        <td style="padding: 15px; text-align: right; color: var(--pink); font-size: 1.2rem; font-weight: bold;">
+                            <%= g.total %>
+                        </td>
+                    </tr>
+                <% }) %>
+
+                <% if(genuri.length === 0) { %>
+                    <tr><td colspan="2" style="text-align:center; padding: 20px;">Nu există genuri cu peste 2 produse.</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

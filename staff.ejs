@@ -1,0 +1,27 @@
+<div class="container admin-panel">
+    <h1>👨‍💼 Panou Administrativ Staff</h1>
+    <section>
+        <h2>Echipa de Experți</h2>
+        <div class="staff-grid">
+            <% angajati.forEach(a => { %>
+                <div class="staff-card">
+                    <h4><%= a.nume_angajat %> <%= a.prenume_angajat %></h4>
+                    <p><%= a.functie %></p>
+                    <span>Membru din: <%= a.data_angajare.toLocaleDateString() %></span>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <h2>📊 Statistici Vânzări & Genuri</h2>
+        <div class="stats-row">
+            <div class="stat-box">
+                <h3>Vânzări per Status</h3>
+                <% statistici.forEach(s => { %>
+                    <p><%= s.status_comanda %>: <strong><%= s.suma %> Lei</strong> (<%= s.nr %> comenzi)</p>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+</div>

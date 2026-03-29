@@ -1,0 +1,55 @@
+<%- include('header') %>
+<div class="container">
+    <h1 style="text-align:center; color: var(--pink); margin-bottom: 40px;">📊 STATISTICI DE AFACERI</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        
+        <div class="info-box" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+            <h3 style="border-bottom: 2px solid var(--pink); padding-bottom: 10px;">💰 Vânzări pe Status</h3>
+            <table style="width: 100%; color: white;">
+                <tr><th style="text-align:left;">Status</th><th>Nr.</th><th style="text-align:right;">Suma</th></tr>
+                <% vanzari.forEach(v => { %>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 8px;"><%= v.status_comanda %></td>
+                        <td><%= v.nr %></td>
+                        <td style="text-align:right;"><%= v.bani %> RON</td>
+                    </tr>
+                <% }) %>
+            </table>
+        </div>
+
+        <div class="info-box" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+            <h3 style="border-bottom: 2px solid var(--pink); padding-bottom: 10px;">🎵 Genuri Populare (HAVING)</h3>
+            <p style="font-size: 0.8rem; color: #aaa;">(Genuri cu peste 2 produse în stoc)</p>
+            <table style="width: 100%; color: white;">
+                <tr><th style="text-align:left;">Gen Muzical</th><th style="text-align:right;">Total Produse</th></tr>
+                <% if(genuri && genuri.length > 0) { %>
+                    <% genuri.forEach(g => { %>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <td style="padding: 8px;"><%= g.nume_gen %></td>
+                            <td style="text-align:right; font-weight: bold; color: var(--pink);"><%= g.total %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan="2">Nu există date conform criteriului.</td></tr>
+                <% } %>
+            </table>
+        </div>
+
+        <div class="info-box" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+            <h3 style="border-bottom: 2px solid var(--pink); padding-bottom: 10px;">🏆 Top 5 Clienți</h3>
+            <table style="width: 100%; color: white;">
+                <tr><th style="text-align:left;">Nume Client</th><th style="text-align:right;">Total Cheltuit</th></tr>
+                <% topClienti.forEach(c => { %>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 8px;"><%= c.nume %> <%= c.prenume %></td>
+                        <td style="text-align:right; color: var(--pink); font-weight: bold;"><%= c.cheltuit %> RON</td>
+                    </tr>
+                <% }) %>
+            </table>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

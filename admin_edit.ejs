@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Editare <%= table %></title>
+    <link rel="stylesheet" href="/css/style.css"> 
+    <style>
+        body { background-color: #121212; color: white; font-family: sans-serif; padding: 20px; }
+        .form-container { max-width: 600px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 8px; }
+        label { display: block; margin-top: 10px; color: #ff007f; }
+        input { width: 100%; padding: 8px; margin-top: 5px; background: #333; border: 1px solid #444; color: white; }
+        button { margin-top: 20px; padding: 10px 20px; background: #ff007f; color: white; border: none; cursor: pointer; width: 100%; }
+        .readonly { background: #222; color: #777; border: 1px dashed #444; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Editare în tabelul: <%= table %></h1>
+        
+        <form action="/admin/db/update" method="POST">
+            <input type="hidden" name="table_hidden" value="<%= table %>">
+            <input type="hidden" name="pk_hidden" value="<%= pk %>">
+            <input type="hidden" name="id_hidden" value="<%= id %>">
+            <% Object.keys(row).forEach(function(key) { %>
+                <label style="color: #ff007f; margin-top: 10px; display:block;"><%= key %></label>
+                
+                <% 
+                    let val = row[key];
+                    // VERIFICARE: Dacă e Dată, o transformăm în YYYY-MM-DD
+                    if (val instanceof Date) {
+                        // Ajustăm fusul orar ca să nu pierdem o zi
+                        val = new Date(val.getTime() - (val.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+                    }
+                %>
+
+                <% if (key === pk) { %>
+                    <input type="text" name="<%= key %>" value="<%= val %>" class="readonly" readonly>
+                <% } else { %>
+                    <input type="text" name="<%= key %>" value="<%= val %>">
+                <% } %>
+            <% }); %>
+          
+
+            <button type="submit">💾 Salvează Modificările</button>
+        </form>
+        <br>
+        <a href="/admin/db?table=<%= table %>" style="color: grey; text-decoration: none;">&larr; Înapoi</a>
+    </div>
+</body>
+</html>

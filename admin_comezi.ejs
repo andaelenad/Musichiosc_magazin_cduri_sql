@@ -1,0 +1,56 @@
+<%- include('header') %>
+<div class="container">
+    <h1 style="text-align:center; color: var(--pink);">🛡️ ADMIN PANEL TOTAL</h1>
+
+    <h2 style="border-bottom: 2px solid #333; margin-top: 40px;">📦 Gestiune Comenzi (Editare/Ștergere)</h2>
+    <% if(comenzi.length > 0) { %>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead><tr><th>ID</th><th>Client</th><th>Total</th><th>Status</th><th>Acțiuni</th></tr></thead>
+            <tbody>
+                <% comenzi.forEach(c => { %>
+                    <tr>
+                        <td>#<%= c.id_comanda %></td>
+                        <td><%= c.nume %> <%= c.prenume %></td>
+                        <td><%= c.total_comanda %> RON</td>
+                        <td>
+                            <span style="background: rgba(255,0,127,0.2); padding: 5px 10px; border-radius: 10px; color: #ff007f;">
+                                <%= c.status_comanda %>
+                            </span>
+                        </td>
+                        <td>
+                            <a href="/admin/comanda/<%= c.id_comanda %>" class="btn" style="padding: 5px 10px; font-size: 0.8rem; text-decoration:none;">Detalii</a>
+                            
+                            <form action="/admin/delete-comanda" method="POST" style="display:inline;" onsubmit="return confirm('Sigur ștergi comanda?');">
+                                <input type="hidden" name="id" value="<%= c.id_comanda %>">
+                                <button class="btn" style="background:red; margin-left:5px; padding: 5px 10px; font-size: 0.8rem;">X</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <% } else { %> <p style="text-align:center">Nu sunt comenzi.</p> <% } %>
+
+    <h2 style="border-bottom: 2px solid #333; margin-top: 40px;">👁️ Rapoarte Automate (Views)</h2>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+        <div class="card" style="text-align:left;">
+            <h3>📧 Abonați Newsletter (View Simplu)</h3>
+            <ul>
+                <% if(viewClienti) { %>
+                    <% viewClienti.forEach(v => { %> <li><%= v.nume %> <%= v.prenume %> (<%= v.email %>)</li> <% }) %>
+                <% } %>
+            </ul>
+        </div>
+        <div class="card" style="text-align:left;">
+            <h3>📊 Top Genuri (View Complex)</h3>
+            <ul>
+                <% if(viewGenuri) { %>
+                    <% viewGenuri.forEach(v => { %> <li><%= v.nume_gen %>: <%= v.nr_produse %> produse</li> <% }) %>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</div>
+</body></html>

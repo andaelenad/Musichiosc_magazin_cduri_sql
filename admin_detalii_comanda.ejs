@@ -1,0 +1,7 @@
+<%- include('header') %>
+<div class="container"><h1>📦 Comanda #<%= idComanda %></h1>
+    <a href="/admin/comenzi" style="color:var(--pink)">&larr; Înapoi</a>
+    <table><tr><th>Produs</th><th>Cantitate</th><th>Pret</th></tr>
+        <% produse.forEach(p => { %> <tr><td><%= p.titlu_produs %></td><td><%= p.cantitate %></td><td><%= p.subtotal_linie %> RON</td></tr> <% }) %>
+    </table>
+</div></body></html>

@@ -1,0 +1,12 @@
+<%- include('header') %>
+<div class="container"><h1>🎤 ARTISTI</h1><div class="grid">
+    <% artisti.forEach(a => { %>
+        <div class="card">
+            <a href="/artist/<%= a.id_artist %>" style="text-decoration:none; color:white;">
+                <h3><%= a.nume_scena %></h3>
+                <p>Label: <%= a.nume_casa %></p>
+                <button class="btn">Vezi Albume</button>
+            </a>
+        </div>
+    <% }) %>
+</div></div></body></html>

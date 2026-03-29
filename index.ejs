@@ -1,0 +1,26 @@
+<%- include('header') %>
+<div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1><%= titluPagina %></h1>
+        <div style="margin-bottom: 20px; text-align:center;">
+            Sortare: 
+            <a href="/?sort=pret_asc" class="btn" style="width:auto; display:inline; font-size:0.8rem;">Preț Crescător</a>
+            <a href="/?sort=pret_desc" class="btn" style="width:auto; display:inline; font-size:0.8rem;">Preț Descrescător</a>
+            <a href="/?sort=nume" class="btn" style="width:auto; display:inline; font-size:0.8rem;">Nume A-Z</a>
+        </div>
+        <form action="/" method="GET"><input type="text" name="search" placeholder="Caută album..." style="width:200px;"></form>
+    </div>
+    <div class="grid">
+        <% produse.forEach(p => { %>
+            <div class="card">
+                <a href="/produs/<%= p.id_produs_muzical %>"><img src="<%= p.imagine_url %>"></a>
+                <h3><%= p.titlu_produs %></h3>
+                <p style="color: var(--pink); font-weight: bold;"><%= p.pret_unitate %> RON</p>
+                <form action="/add-cart" method="POST">
+                    <input type="hidden" name="id" value="<%= p.id_produs_muzical %>">
+                    <button class="btn">Adaugă în Coș</button>
+                </form>
+            </div>
+        <% }) %>
+    </div>
+</div></body></html>

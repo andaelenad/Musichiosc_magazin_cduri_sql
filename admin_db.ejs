@@ -1,0 +1,67 @@
+<%- include('header') %>
+<div class="container">
+    <h1 style="text-align:center; color: var(--pink); text-shadow: 0 0 10px rgba(255,0,127,0.5);">💾 DATABASE MANAGER</h1>
+    
+    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; margin-bottom: 30px; display: flex; justify-content: center; gap: 20px; align-items: center;">
+        <label style="font-weight: bold;">ALEGE TABELUL:</label>
+        <form action="/admin/db" method="GET">
+            <select name="table" onchange="this.form.submit()" style="padding: 10px; background: #000; color: #fff; border: 1px solid var(--pink); border-radius: 5px; cursor: pointer;">
+                <% tables.forEach(t => { %>
+                    <option value="<%= t %>" <%= t === selectedTable ? 'selected' : '' %>><%= t %></option>
+                <% }) %>
+            </select>
+        </form>
+    </div>
+
+    <% if(data.length > 0) { %>
+        <div style="overflow-x: auto; box-shadow: 0 0 30px rgba(255,0,127,0.1); border-radius: 15px;">
+            <table style="width: 100%; border-collapse: collapse; background: rgba(10, 2, 5, 0.8);">
+                <thead>
+                    <tr style="background: var(--pink); color: white;">
+                        <% columns.forEach(col => { %>
+                            <th style="padding: 15px; text-align: left; white-space: nowrap;">
+                                <a href="/admin/db?table=<%= selectedTable %>&sort=<%= col %>&dir=<%= sortDir === 'ASC' ? 'DESC' : 'ASC' %>" style="color: white; text-decoration: none;">
+                                    <%= col %> <%= sortCol === col ? (sortDir === 'ASC' ? '▲' : '▼') : '' %>
+                                </a>
+                            </th>
+                        <% }) %>
+                        <th style="padding: 15px; text-align: center;">ACȚIUNI</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% data.forEach(row => { %>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); transition: 0.2s;">
+                            <% columns.forEach(col => { %>
+                                <td style="padding: 12px; font-size: 0.9rem;">
+                                    <%= row[col] %>
+                                </td>
+                            <% }) %>
+
+                            <td style="padding: 12px; text-align: center; white-space: nowrap;">
+                                
+                                <a href="/admin/db/edit?table=<%= selectedTable %>&pk=<%= pk %>&id=<%= row[pk] %>" 
+                                   style="background-color: #007bff; color: white; padding: 6px 10px; text-decoration: none; margin-right: 5px; border-radius: 4px; display: inline-block; font-size: 1rem;">
+                                   ✏️
+                                </a>
+
+                                <form action="/admin/db/delete" method="POST" onsubmit="return confirm('Ștergi definitiv această înregistrare?');" style="display: inline-block; margin: 0;">
+                                    <input type="hidden" name="table" value="<%= selectedTable %>">
+                                    <input type="hidden" name="pk" value="<%= pk %>">
+                                    <input type="hidden" name="id" value="<%= row[pk] %>">
+                                    <button class="btn" style="background: red; padding: 6px 10px; font-size: 1rem; width: auto; cursor: pointer; border: none; color: white; border-radius: 4px;">🗑️</button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align: center; color: #888; margin-top: 10px;">Total înregistrări: <%= data.length %></p>
+    <% } else { %>
+        <h3 style="text-align: center; color: var(--pink); margin-top: 50px;">Acest tabel este gol.</h3>
+    <% } %>
+</div>
+</body>
+</html>

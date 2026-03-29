@@ -1,0 +1,16 @@
+<%- include('header') %>
+<div class="container">
+    <h1 style="text-align: center;">ECHIPA NOASTRĂ 📞</h1>
+    <div class="grid">
+        <% angajati.forEach(a => { %>
+            <div class="card">
+                <div style="font-size: 3rem;">👤</div>
+                <h3><%= a.nume_angajat %> <%= a.prenume_angajat %></h3>
+                <p style="color: var(--neon-pink); font-weight: bold;"><%= a.functie %></p>
+                <p>Angajat din: <%= a.data_angajare.toLocaleDateString() %></p>
+                <button class="btn" style="background: transparent; border: 1px solid white;">Contactează</button>
+            </div>
+        <% }) %>
+    </div>
+</div>
+</body></html>

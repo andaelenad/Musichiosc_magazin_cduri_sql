@@ -1,0 +1,45 @@
+<%- include('header') %>
+<div class="container">
+    <h1 style="text-align:center; color: var(--pink); margin-bottom: 20px;">
+        Raport Cerința C
+    </h1>
+    <p style="text-align:center; color:white;">
+        Interogare: Artist, Album, Gen, Preț, Casă de Discuri <br>
+        Filtre: <strong>Gen = Rock</strong> ȘI <strong>Preț > 50 RON</strong>
+    </p>
+
+    <% if(data.length > 0) { %>
+        <div style="overflow-x: auto; box-shadow: 0 0 30px rgba(255,0,127,0.1); border-radius: 15px; margin-top: 20px;">
+            <table style="width: 100%; border-collapse: collapse; background: rgba(10, 2, 5, 0.8); color: white;">
+                <thead>
+                    <tr style="background: var(--pink);">
+                        <th style="padding: 15px;">Artist</th>
+                        <th style="padding: 15px;">Album</th>
+                        <th style="padding: 15px;">Gen</th>
+                        <th style="padding: 15px;">Preț</th>
+                        <th style="padding: 15px;">Casă Discuri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.forEach(row => { %>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <td style="padding: 12px; text-align: center;"><%= row.nume_scena %></td>
+                            <td style="padding: 12px; text-align: center; font-weight: bold;"><%= row.titlu_produs %></td>
+                            <td style="padding: 12px; text-align: center;"><%= row.nume_gen %></td>
+                            <td style="padding: 12px; text-align: center; color: #00ff00;"><%= row.pret_unitate %> RON</td>
+                            <td style="padding: 12px; text-align: center;"><%= row.nume_casa %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <h3 style="text-align: center; color: white; margin-top: 50px;">Nu există produse care să respecte condițiile.</h3>
+    <% } %>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="/" style="color: grey; text-decoration: none;">&larr; Înapoi la Home</a>
+    </div>
+</div>
+</body>
+</html>
